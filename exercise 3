@@ -33,3 +33,10 @@ select sysdate, last_day(sysdate) from dual
 select sysdate, next_day(sysdate,'Monday') from dual
 
 select sysdate, next_day(sysdate,2) from dual
+
+select sysdate,
+extract(day from sysdate) as cur_date,
+extract(month from sysdate) as cur_month,
+extract (year from sysdate) as cur_year
+from dual
+
