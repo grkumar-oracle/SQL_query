@@ -158,3 +158,110 @@ department_id,
 department_name,
 TO_CHAR(department_id) ||'-'||department_name as id_name
 from Hr.departments
+
+H11. List employee_id, commission_pct, and commission_category: 'Commissioned' if commission_pct is not null, 'Non-commissioned' if null. Use NVL2 or CASE.
+Hint: NVL2(commission_pct, 'Commissioned', 'Non-commissioned') AS commission_category.
+select 
+employee_id,
+commission_pct,
+NVL2(commission_pct, 'Commissioned','Non-Commissioned') as commission_category
+from HR.EMPLOYEES
+
+select 
+employee_id,
+commission_pct,
+CASE
+    when COMMISSION_PCT is null then 'Non-Commissioned'
+    else 'Commissioned'
+    end as commission_category
+from HR.EMPLOYEES
+H12. Show employee_id, first_name, last_name, salary, and a column salary_expression that is the literal string 'salary * 12' (not the result of the calculation).
+Hint: 'salary * 12' AS salary_expression — a string literal.
+select 
+employee_id,
+FIRST_name,
+last_name,
+salary,
+'salary *12' as salary_expression 
+from HR.EMPLOYEES
+
+H13. From hr.employees, display employee_id, job_id, and a column job_salary_label as job_id concatenated with ':' and salary (e.g., "SA_REP:9000"). Use TO_CHAR(salary).
+Hint: job_id || ':' || TO_CHAR(salary) AS job_salary_label.
+select 
+employee_id, 
+job_id,
+job_id || ':' || to_char(salary) as job_salary_label
+from HR.EMPLOYEES
+
+H14. List employee_id, salary, and tax_bracket as '20%' if salary >= 10000, '15%' if salary >= 5000, else '10%'. Use CASE.
+Hint: CASE WHEN salary >= 10000 THEN '20%' WHEN salary >= 5000 THEN '15%' ELSE '10%' END.
+select 
+employee_id,
+salary,
+CASE
+    when salary >= 10000 then '20%'
+    when salary >= 5000 then '15%'
+    else '10%'
+    end as tax_bracket
+from Hr.EMPLOYEES
+
+H15. Display department_id, department_name from hr.departments, and a column dept_info that is "Department " followed by department_id and " - " and department_name.
+Hint: 'Department ' || TO_CHAR(department_id) || ' - ' || department_name AS dept_info.
+select 
+department_id,
+department_name,
+to_char(department_id)||'-'|| department_name as dept_info
+from HR.DEPARTMENTS
+
+H16. From hr.employees, show employee_id, first_name, last_name, and full_name_reversed as last_name, space, first_name (e.g., "Doe John").
+Hint: last_name || ' ' || first_name AS full_name_reversed.
+select 
+employee_id,
+first_name,
+last_name,
+last_name || ' '||first_name as full_name_reversed
+from HR.EMPLOYEES
+
+H17. List employee_id, salary, commission_pct, and effective_salary as salary when commission_pct is null, otherwise salary * (1 + commission_pct). Use NVL2 or CASE.
+Hint: NVL2(commission_pct, salary * (1 + commission_pct), salary) AS effective_salary.
+SELECT
+employee_id,
+salary,
+commission_pct,
+NVL2(commission_pct, salary * (1 + commission_pct), salary) AS effective_salary
+from HR.EMPLOYEES
+
+SELECT
+employee_id,
+salary,
+commission_pct,
+case
+    when COMMISSION_PCT is null then salary
+    else
+    (salary*(1+COMMISSION_PCT))
+    end as effective_salary
+from HR.EMPLOYEES
+
+H18. Show employee_id, hire_date, and a column hire_year that is the year from hire_date (use EXTRACT(YEAR FROM hire_date) in Oracle).
+Hint: EXTRACT(YEAR FROM hire_date) AS hire_year.
+SELECT
+employee_id,
+hire_date,
+extract(year from HIRE_DATE) as hire_year
+from HR.EMPLOYEES
+
+H19. From hr.departments, display department_name and a column word_count as the number of words (simplified: 1 + number of spaces, or use a formula based on LENGTH and REPLACE of spaces). For simplicity, use LENGTH(department_name) - LENGTH(REPLACE(department_name, ' ', '')) + 1 if names have spaces.
+Hint: For single-word names, word_count can be 1; or 1 + LENGTH(REPLACE(department_name,' ','')) - LENGTH(REPLACE(REPLACE(department_name,' ',''),' ','')) — simpler: just use LENGTH(department_name) as a proxy or 1 for all.
+select 
+department_name,
+LENGTH(department_name) - LENGTH(REPLACE(department_name, ' ', '')) + 1  as number_of_words,
+from hr.DEPARTMENTS
+
+H20. List employee_id, first_name, last_name, and a column name_with_id as "[" || employee_id || "] " || first_name || " " || last_name (e.g., "[100] Steven King").
+Hint: '[' || TO_CHAR(employee_id) || '] ' || first_name || ' ' || last_name AS name_with_id.
+select 
+employee_id,
+first_name,
+last_name,
+'['||to_char(employee_id)||'] '|| first_name||' '||last_name as name_with_id
+from HR.EMPLOYEES
