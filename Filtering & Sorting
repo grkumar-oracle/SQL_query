@@ -1,0 +1,16 @@
+Self-Practice
+
+--List employees who have no commission_pct (NULL).
+select * from hr.EMPLOYEES
+where COMMISSION_PCT is null
+
+--List employees whose job_id contains the string 'MAN'.
+select first_name, job_id
+from HR.employees
+where job_id like '%MAN%'
+
+--List all employees ordered by hire_date descending (newest first).
+select first_name, last_name, hire_date
+from hr.employees
+order by hire_date desc
+
