@@ -14,3 +14,34 @@ select first_name, last_name, hire_date
 from hr.employees
 order by hire_date desc
 
+************Medium********************
+
+--M1. List employees in department_id 80 with salary greater than 8000.
+select 
+first_name, 
+last_name,
+department_id,
+salary
+from HR.EMPLOYEES
+where department_id = 80 and salary > 8000
+
+--M2. Find employees whose last_name ends with 'n'.
+select 
+first_name,
+last_name
+from HR.employees
+where last_name like '%n'
+
+--M3. List employees hired after January 1, 2005.
+select 
+first_name,
+hire_date
+from HR.employees
+where hire_date > to_date('2005-01-01','yyyy-mm-dd') 
+
+--M4. Get employees whose job_id is either 'SA_REP' or 'SA_MAN'.
+select 
+first_name,
+job_id
+from Hr.employees
+where job_id in ('SA_REP', 'SA_MAN')
