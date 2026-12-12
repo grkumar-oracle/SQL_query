@@ -182,3 +182,216 @@ job_id,
 department_id
 from hr.employees
 where department_id = 50
+
+****************HARD**********************
+--H1. List employees in department 80 with salary > 7000 OR job_id = 'SA_MAN', ordered by salary DESC.
+select 
+FIRST_name,
+last_name,
+job_id,
+DEPARTMENT_ID,
+salary
+from HR.EMPLOYEES
+where (DEPARTMENT_ID=80 and salary > 7000) or JOB_ID = 'SA_MAN'
+order by salary
+
+--H2. Find employees hired between Jan 1, 2013 and Dec 31, 2015.
+select
+FIRST_name,
+last_name,
+hire_date
+from HR.employees
+where hire_date between to_date('01-01-2013','dd-mm-yyyy') and to_date('31-12-2015','dd-mm-yyyy')
+
+select 
+FIRST_name,
+last_name,
+hire_date
+from HR.EMPLOYEES
+where hire_date between date '2013-01-01' and date '2015-12-31'
+
+--H3. List employees whose last_name is 4 characters and starts with 'K'.
+select 
+FIRST_name,
+last_name
+from HR.employees
+where last_name like 'k___'
+
+select
+FIRST_name,
+last_name
+from hr.employees
+where length(last_name) = 4 and last_name like 'K%'
+
+--H4. Get top 5 highest-paid employees in department 50 only.
+select
+FIRST_name,
+last_name,
+salary,
+DEPARTMENT_ID
+from HR.employees
+where DEPARTMENT_ID = 50
+order by salary DESC
+fetch first 5 rows only
+
+--H5. List employees with no manager and salary > 5000.
+select
+FIRST_name,
+last_name,
+manager_id,
+salary
+from Hr.EMPLOYEES
+where manager_id is null and salary > 5000
+
+--H6. Find employees whose first_name has an 'a' as the second character.
+select 
+first_name
+from hr.employees
+where first_name like '_a%'
+
+--H7. List departments (hr.departments) with department_id between 40 and 90.
+select 
+department_id,
+department_name
+from hr.departments
+where department_id between 40 and 90
+
+--H8. Get employees with salary < 3000 or salary > 15000, ordered by salary.
+select
+first_name,
+last_name,
+salary
+from hr.employees
+where salary < 3000 or salary > 15000
+order by salary
+
+--H9. List employees in department 60 with job_id 'IT_PROG', or in department 100 with job_id like 'FI%'.
+select 
+first_name,
+last_name,
+department_id,
+job_id
+from hr.employees
+where (department_id = 60 and job_id = 'IT_PROG') 
+or
+(department_id = 100 and job_id like 'FI%')
+
+--H10. Find employees whose hire_date is in the year 2013.
+select 
+first_name,
+last_name,
+hire_date
+from HR.EMPLOYEES
+where extract(year from hire_date) =  2013
+
+select
+first_name,
+last_name,
+hire_date
+from hr.employees
+where hire_date between to_date('01-01-2013','dd-mm-yyyy') and to_date('31-12-2013','dd-mm-yyyy')
+
+select
+first_name,
+last_name,
+hire_date
+from hr.employees
+where hire_date between date '2013-01-01' and date '2013-12-31'
+
+--H11. List employees with commission_pct NULL and job_id starting with 'SH'.
+select
+first_name,
+last_name,
+commission_pct,
+job_id
+from hr.employees
+where commission_pct is null and job_id like 'SH%'
+
+--H12. Get the 3 oldest employees (earliest hire_date) in department 90.
+select 
+first_name,
+last_name,
+hire_date,
+department_id
+from hr.employees
+where department_id = 90
+order by hire_date asc
+fetch first 3 rows only
+
+--H13. List employees whose last_name does not start with 'A', 'B', or 'C'.
+select
+first_name,
+last_name
+from hr.employees
+where last_name not like 'A%' or last_name not like 'B%' or last_name not like 'C%'
+
+select
+first_name,
+last_name
+from hr.employees
+where substr(last_name,1,1) not in ('a','b','c')
+
+--H14. Find employees with salary in (5000, 6000, 7000, 8000).
+select
+first_name,
+last_name,
+salary
+from hr.employees
+where salary in (5000,6000,7000, 8000)
+
+--H15. List employees ordered by department_id ASC, then by hire_date DESC within each department.
+select 
+first_name,
+last_name,
+department_id,
+hire_date
+from hr.employees
+order by department_id asc, hire_date desc 
+
+--H16. Get employees whose first_name and last_name both start with the same letter (simplified: same first letter).
+select
+first_name,
+last_name
+from hr.employees
+where substr(first_name,1,1) like substr(last_name,1,1)
+
+--H17. List employees with manager_id not null and department_id in (50, 80, 100).
+select
+first_name,
+last_name,
+manager_id,
+department_id
+from hr.employees
+where manager_id is not null and department_id in (50,80,100)
+
+--H18. Find employees with salary between 3000 and 5000 and job_id containing 'REP'.
+select
+first_name,
+last_name,
+salary,
+job_id
+from hr.employees
+where salary between 3000 and 5000 and job_id like '%REP%'
+
+--H19. List departments (hr.departments) ordered by department_name descending.
+select
+DEPARTMENT_ID,
+department_name
+from hr.departments
+order by department_name DESC
+
+--H20. Get employees with hire_date not in 2014 (all years except 2014).
+select
+first_name,
+last_name,
+hire_date
+from hr.EMPLOYEES
+where hire_date not between date '2014-01-01' and date'2014-12-31'
+
+select
+first_name,
+last_name,
+hire_date
+from hr.EMPLOYEES
+where extract(year from hire_date) <> 2014
+
