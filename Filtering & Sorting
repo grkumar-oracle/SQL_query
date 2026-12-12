@@ -45,3 +45,140 @@ first_name,
 job_id
 from Hr.employees
 where job_id in ('SA_REP', 'SA_MAN')
+
+--M5. List employees with salary between 4000 and 7000 (inclusive).
+select 
+first_name,
+last_name,
+salary
+from HR.EMPLOYEES
+where salary BETWEEN 4000 and 7000
+
+--M6. Find employees who have a manager (manager_id is not null).
+select 
+first_name,
+last_name,
+manager_id
+from HR.employees
+where manager_id is not null
+
+--M7. List departments with department_id 10, 20, or 30 from hr.departments.
+select
+first_name,
+last_name,
+department_id
+from HR.employees
+where department_id in (10,20,30)
+
+--M8. Get the top 3 employees by hire_date (oldest first).
+select 
+first_name,
+last_name,
+hire_date
+from HR.employees
+order by hire_date asc
+Fetch first 3 rows only
+
+--M9. List employees in department 50, ordered by last_name ascending.
+select 
+first_name,
+last_name,
+department_id
+from HR.employees
+where department_id = 50
+order by last_name asc
+
+--M10. Find employees whose first_name starts with 'J'.
+select 
+first_name,
+last_name
+from HR.employees
+where first_name like 'J%'
+
+--M11. List employees with salary not in the range 5000 to 10000.
+select 
+first_name,
+last_name,
+salary
+from HR.employees
+where salary not between 5000 and 10000
+
+--M12. Get employees whose job_id contains 'CLERK'.
+select 
+first_name,
+last_name,
+job_id
+from HR.EMPLOYEES
+where job_id like '%CLERK%'
+
+--M13. List employees with commission_pct greater than 0.2.
+select
+first_name,
+last_name,
+commission_pct
+from HR.employees
+where commission_pct > 0.2
+
+--M14. Find the 10 most recently hired employees.
+select
+first_name,
+last_name,
+hire_date
+from HR.employees
+order by hire_date desc
+fetch first 10 rows only
+
+--M15. List employees in departments 50 or 60, ordered by department_id then salary descending.
+select
+first_name,
+last_name,
+department_id,
+salary
+from HR.employees
+where department_id in (50,60)
+order by department_id, salary desc
+
+--M16. Get employees whose last_name has exactly 5 characters.
+select 
+first_name,
+last_name,
+length(LAST_NAME)
+from HR.employees
+where length(last_name) = 5
+
+select
+first_name,
+last_name
+from HR.employees
+where last_name like '_____'
+
+--M17. List departments where manager_id is not null from hr.departments.
+select
+department_id,
+manager_id
+from HR.departments
+where manager_id is not null
+
+--M18. Find employees with salary >= 10000, ordered by salary ascending.
+select 
+first_name,
+last_name,
+salary
+from HR.employees
+where salary >= 10000
+order by salary asc
+
+--M19. List employees whose email ends with '.com' or contains 'example' (if applicable; otherwise use a pattern that exists).
+select 
+first_name,
+last_name,
+email
+from HR.employees
+where email like '%.com'
+
+--M20. Get distinct job_id values from employees in department 50.
+select distinct
+job_id,
+department_id
+from hr.employees
+where department_id = 50
