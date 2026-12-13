@@ -7,3 +7,26 @@ alter table employees_bkp add effective_date DATE
 
 --Truncate the backup table you created (so it is empty but the structure remains).
 truncate table employees_bkp
+
+********************Medium*****************************
+--M1. Create a table hr_dept_backup as a full copy of hr.departments.
+create table hr_dept_backup as
+select * from hr.departments
+
+--M2. Add a column notes VARCHAR2(100) to hr_emp_backup.
+alter table employees_bkp add notes varchar2(100)
+
+--M3. Create a table emp_50 from employees in department 50 only (all columns).
+create table emp_50 as
+select * from hr.EMPLOYEES
+where DEPARTMENT_ID = 50
+
+--M4. Add column updated_at DATE DEFAULT SYSDATE to your backup table.
+alter table emp_50 add updated_at DATE DEFAULT SYSDATE
+
+--M5. Create a table dept_names with only department_id and department_name from hr.departments.
+create table dept_names as
+select department_id, department_name from hr.DEPARTMENTS
+
+--M6. Modify column notes in hr_emp_backup to VARCHAR2(500).
+alter table employees_bkp modify notes varchar2(500)
