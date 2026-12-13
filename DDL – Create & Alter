@@ -1,0 +1,9 @@
+--Create a table from hr.employees that contains only the columns: employee_id, first_name, last_name, salary, department_id.
+create table employees_bkp as
+select employee_id, first_name, last_name, salary, department_id from hr.EMPLOYEES
+
+--Alter that table to add a column effective_date of type DATE.
+alter table employees_bkp add effective_date DATE
+
+--Truncate the backup table you created (so it is empty but the structure remains).
+truncate table employees_bkp
