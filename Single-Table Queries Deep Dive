@@ -1,0 +1,20 @@
+--Show the first 3 characters of last_name for each employee (use SUBSTR).
+select last_name, substr(last_name,1,3) from HR.EMPLOYEES
+
+--List employees with tenure greater than 15 years (use MONTHS_BETWEEN as above).
+select 
+first_name, 
+last_name,
+Hire_date
+from HR.employees
+where MONTHS_BETWEEN(sysdate, Hire_date) >15
+
+--In the SELECT list, use NVL(commission_pct, 0) in an expression that computes something like total compensation 
+--(e.g. salary + salary * commission). Give the expression an alias.
+select 
+first_name,
+last_name,
+salary,
+commission_pct,
+(salary+salary*nvl(commission_pct,0)) as Total_commission
+From HR.employees
