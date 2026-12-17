@@ -18,3 +18,90 @@ salary,
 commission_pct,
 (salary+salary*nvl(commission_pct,0)) as Total_commission
 From HR.employees
+
+********Medium***************
+
+--M1. Show employee_id, first_name, and LENGTH(last_name) as last_name_length.
+SELECT
+employee_id,
+first_name,
+last_name,
+length(last_name) as Length_LastName
+from Hr.EMPLOYEES
+
+--M2. List employees hired in 2004 using EXTRACT(YEAR FROM hire_date).
+select
+first_name,
+last_name,
+hire_date
+from HR.employees
+where extract(year from hire_date) = '2014'
+
+--M3. Add a column job_type: 'Sales' if job_id like 'SA%', else 'Other'. Use CASE.
+SELECT
+first_name,
+last_name,
+CASE
+    when job_id like 'SA%' then 'Sales'
+    else
+    'Other'
+    end as job_type
+    from HR.EMPLOYEES
+
+--M4. Show first_name, last_name, and tenure in months (MONTHS_BETWEEN(SYSDATE, hire_date)).
+select
+first_name,
+last_name,
+round(MONTHS_BETWEEN(sysdate, hire_date),2) as tenure_in_months
+from hr.EMPLOYEES
+
+--M5. List employees with salary between 4000 and 8000 and department_id 50 or 60. Use parentheses.
+select 
+first_name,
+Last_name,
+salary
+from hr.employees
+Where salary between 4000 and 8000
+
+--M6. Display employee_id, salary, and salary_level: 'Tier1' if salary < 5000, 'Tier2' if < 10000, else 'Tier3'.
+SELECT
+first_name,
+last_name,
+salary,
+CASE
+    when salary < 5000 then 'Tier1'
+    when salary < 10000 then 'Tier2'
+    else
+    'Tier3'
+    end as salary_level
+from HR.employees
+
+--M7. Show last_name and INITCAP(last_name).
+select
+first_name,
+last_name,
+initcap(last_name)
+from hr.EMPLOYEES
+
+--M8. List employees where department_id is in the set (10, 20, 30) from hr.departments (use subquery IN).
+select
+first_name,
+last_name,
+department_id
+from HR.employees
+where department_id in (10,20,30)
+
+--M9. Add column hire_month as EXTRACT(MONTH FROM hire_date).
+select
+first_name,
+last_name,
+hire_date,
+extract(month from hire_date) as hire_month
+from HR.employees
+
+--M10. Show phone_number and COALESCE(phone_number, 'No Phone').
+SELECT
+first_name,
+last_name,
+COALESCE(phone_number, 'No Phone') as phone_number
+from HR.EMPLOYEES
