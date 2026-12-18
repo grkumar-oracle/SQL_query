@@ -156,3 +156,42 @@ CASE
     'Yes'
     end as has_commission
 from Hr.EMPLOYEES
+
+--M16. Show salary and ROUND(salary, -2) (rounded to nearest hundred).
+select
+FIRST_name,
+last_name,
+salary,
+round(salary,-2) as Salary_round
+from hr.EMPLOYEES
+
+--M17. List employees where job_id is SA_REP or SA_MAN and salary > 8000.
+select
+first_name,
+last_name,
+job_id,
+Salary
+from hr.EMPLOYEES
+where job_id in ('SA_REP','SA_MAN') and salary > 8000
+
+--M18. Display employee_id, hire_date, and TRUNC(hire_date) (same day at midnight).
+select
+employee_id,
+hire_date,
+TRUNC(hire_date) as hire_day
+from Hr.EMPLOYEES
+
+--M19. Show last_name and LOWER(last_name).
+select
+first_name,
+last_name,
+lower(last_name)
+from hr.EMPLOYEES
+
+--M20. List employees with tenure (MONTHS_BETWEEN/12) >= 10 years.
+select
+first_name,
+last_name,
+hire_date
+from Hr.EMPLOYEES
+where MONTHS_BETWEEN(sysdate,hire_date)/12 > = 10
